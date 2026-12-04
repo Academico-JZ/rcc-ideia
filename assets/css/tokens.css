@@ -1,0 +1,119 @@
+/* ==========================================================================
+   StudyVet // Design System — 1. TOKENS
+   Variáveis de cores (claro/escuro), tipografia, espaçamento e layout canônico
+   ========================================================================== */
+
+:root {
+  /* Cores de Marca e Ação */
+  --cor-primaria: #0a3622;
+  --cor-primaria-hover: #062316;
+  --cor-primaria-suave: #e8f5ee;
+  --cor-destaque: #16a34a;
+  --cor-destaque-hover: #15803d;
+  --cor-destaque-suave: #f0fdf4;
+
+  /* Tags e Selos */
+  --cor-tag-fundo: #dcfce7;
+  --cor-tag-texto: #14532d;
+
+  /* Superfícies e Texto */
+  --cor-fundo: #f8faf9;
+  --cor-superficie: #ffffff;
+  --cor-superficie-alt: #f1f5f3;
+  --cor-superficie-escura: #0a3622;
+  --cor-texto: #0f172a;
+  --cor-texto-mutado: #475569;
+  --cor-texto-claro: #f8fafc;
+  --cor-cabecalho-fundo: rgba(255, 255, 255, 0.95);
+  --cor-hero-gradiente: linear-gradient(180deg, rgba(232, 245, 238, 0.65) 0%, #f8faf9 100%);
+
+  /* Botão Primário */
+  --cor-btn-primario-fundo: #0a3622;
+  --cor-btn-primario-hover: #062316;
+  --cor-btn-primario-texto: #ffffff;
+
+  /* Bordas e Estados */
+  --cor-borda: #e2e8f0;
+  --cor-borda-foco: #16a34a;
+  --cor-erro: #dc2626;
+  --cor-erro-fundo: #fef2f2;
+  --cor-erro-texto: #991b1b;
+  --cor-alerta-fundo: #fefce8;
+  --cor-alerta-borda: #fde047;
+  --cor-alerta-texto: #854d0e;
+  --cor-sucesso-fundo: #f0fdf4;
+  --cor-sucesso-borda: #86efac;
+  --cor-sucesso-texto: #166534;
+
+  /* Tipografia */
+  --fonte-principal: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --fonte-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Escala de Espaçamento */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.25rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-10: 2.5rem;
+  --esp-12: 3rem;
+  --esp-16: 4rem;
+
+  /* Sombras */
+  --sombra-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --sombra-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --sombra-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+  /* Raios e Transições */
+  --raio-sm: 6px;
+  --raio-md: 10px;
+  --raio-lg: 16px;
+  --raio-pilula: 9999px;
+  --transicao-rapida: 0.2s ease-in-out;
+
+  /* Layout Canônico */
+  --largura-maxima: 1200px;
+  --largura-leitura: 820px;
+  --largura-sidebar: 300px;
+  --padding-conteiner: 1.5rem;
+}
+
+/* Tema Escuro */
+body.tema-escuro {
+  --cor-primaria: #4ade80;
+  --cor-primaria-hover: #22c55e;
+  --cor-primaria-suave: rgba(34, 197, 94, 0.16);
+  --cor-destaque: #22c55e;
+  --cor-destaque-hover: #16a34a;
+  --cor-destaque-suave: rgba(34, 197, 94, 0.18);
+
+  --cor-tag-fundo: rgba(34, 197, 94, 0.2);
+  --cor-tag-texto: #86efac;
+
+  --cor-fundo: #0f172a;
+  --cor-superficie: #1e293b;
+  --cor-superficie-alt: #162033;
+  --cor-superficie-escura: #0b291a;
+  --cor-texto: #e2e8f0;
+  --cor-texto-mutado: #94a3b8;
+  --cor-texto-claro: #f8fafc;
+  --cor-cabecalho-fundo: rgba(15, 23, 42, 0.94);
+  --cor-hero-gradiente: linear-gradient(180deg, rgba(10, 54, 34, 0.45) 0%, #0f172a 100%);
+
+  --cor-btn-primario-fundo: #15803d;
+  --cor-btn-primario-hover: #166534;
+  --cor-btn-primario-texto: #ffffff;
+
+  --cor-borda: #334155;
+  --cor-erro: #fca5a5;
+  --cor-erro-fundo: #3b1219;
+  --cor-erro-texto: #fecaca;
+  --cor-alerta-fundo: #2b2410;
+  --cor-alerta-borda: #854d0e;
+  --cor-alerta-texto: #fde047;
+  --cor-sucesso-fundo: #0f291e;
+  --cor-sucesso-borda: #166534;
+  --cor-sucesso-texto: #86efac;
+}

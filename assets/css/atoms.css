@@ -1,0 +1,279 @@
+/* ==========================================================================
+   StudyVet // Design System — 3. ATOMS
+   Botões, selos, tags, ícones e campos de formulário
+   ========================================================================== */
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--raio-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transicao-rapida);
+  text-decoration: none;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.btn-primario {
+  background-color: var(--cor-btn-primario-fundo);
+  color: var(--cor-btn-primario-texto);
+  box-shadow: var(--sombra-sm);
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-btn-primario-hover);
+  color: var(--cor-btn-primario-texto);
+  box-shadow: var(--sombra-md);
+  transform: translateY(-1px);
+}
+
+.btn-secundario {
+  background-color: var(--cor-superficie);
+  color: var(--cor-primaria);
+  border-color: var(--cor-borda);
+}
+
+.btn-secundario:hover {
+  background-color: var(--cor-primaria-suave);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.btn-destaque {
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.btn-destaque:hover {
+  background-color: var(--cor-destaque-hover);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.btn-bloco {
+  width: 100%;
+}
+
+.btn-tema {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  padding: 0.45rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: all var(--transicao-rapida);
+}
+
+.btn-tema:hover {
+  background-color: var(--cor-superficie-alt);
+  border-color: var(--cor-primaria);
+}
+
+.btn-topo {
+  position: fixed;
+  right: var(--esp-5);
+  bottom: var(--esp-5);
+  z-index: 90;
+  border-radius: var(--raio-pilula);
+  box-shadow: var(--sombra-lg);
+}
+
+.btn-filtro {
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+  padding: 0.35rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto-mutado);
+  cursor: pointer;
+  transition: all var(--transicao-rapida);
+}
+
+.btn-filtro:hover,
+.btn-filtro.ativo {
+  background-color: var(--cor-btn-primario-fundo);
+  color: var(--cor-btn-primario-texto);
+  border-color: var(--cor-btn-primario-fundo);
+}
+
+.btn-flashcard {
+  margin-top: var(--esp-3);
+  align-self: flex-start;
+}
+
+/* Badges e Tags */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--raio-pilula);
+  background-color: var(--cor-superficie);
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-borda);
+}
+
+.badge-destaque {
+  background-color: var(--cor-tag-fundo);
+  color: var(--cor-tag-texto);
+  border-color: var(--cor-sucesso-borda);
+}
+
+.card-tag,
+.tag-materia {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cor-tag-texto);
+  background-color: var(--cor-tag-fundo);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--raio-sm);
+  margin-bottom: var(--esp-2);
+}
+
+.card-topo .card-tag {
+  margin-bottom: 0;
+}
+
+.card-nivel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-texto-mutado);
+}
+
+.card-meta {
+  font-size: 0.85rem;
+  color: var(--cor-texto-mutado);
+  display: flex;
+  gap: var(--esp-3);
+}
+
+/* Ícones e Marca */
+.marca-icone {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #0a3622, #16a34a);
+  color: #ffffff;
+  border-radius: var(--raio-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: var(--sombra-sm);
+  flex-shrink: 0;
+}
+
+.marca-icone-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.88rem;
+}
+
+.icone-pilar {
+  width: 48px;
+  height: 48px;
+  background-color: var(--cor-primaria-suave);
+  color: var(--cor-primaria);
+  border-radius: var(--raio-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  margin-bottom: var(--esp-4);
+}
+
+.mockup-check {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+/* Inputs e Validação */
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  margin-bottom: 0.4rem;
+}
+
+.campo-texto,
+.campo-select,
+.campo-textarea,
+.campo-busca {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transicao-rapida), box-shadow var(--transicao-rapida);
+}
+
+.campo-busca {
+  font-size: 1rem;
+  margin-bottom: var(--esp-4);
+}
+
+.campo-texto::placeholder,
+.campo-textarea::placeholder,
+.campo-busca::placeholder {
+  color: var(--cor-texto-mutado);
+}
+
+.campo-texto:focus,
+.campo-select:focus,
+.campo-textarea:focus,
+.campo-busca:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+  background-color: var(--cor-superficie);
+}
+
+.campo-invalido {
+  border-color: var(--cor-erro) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+}
+
+.mensagem-erro {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+.mensagem-erro:empty {
+  display: none;
+}
+
+.contador-caracteres {
+  font-size: 0.8rem;
+  color: var(--cor-texto-mutado);
+}
+
+.contador-alerta {
+  color: var(--cor-erro) !important;
+  font-weight: 700;
+}
