@@ -52,54 +52,77 @@
   justify-content: flex-end;
 }
 
-/* Grades Simétricas de Cards */
-.grade-pilares {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--esp-6);
-  margin-top: var(--esp-8);
-}
-
+/* Grades Bento Grid (1200px exatos) */
+.grade-pilares,
 .grade-materias {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--esp-6);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-5);
   margin-top: var(--esp-8);
 }
 
-/* Layout Conteúdo + Barra Lateral (preserva max-width do .conteiner) */
-.layout-conteudo-lateral {
+/* Bento Catálogo + Glossário (conteudos.html) */
+.bento-catalogo-glossario {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--largura-sidebar);
-  gap: var(--esp-8);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--esp-5);
+  align-items: stretch;
 }
 
 .conteudo-central {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .grade-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--esp-6);
+  gap: var(--esp-5);
+  height: 100%;
+}
+
+/* Bento Prática (pratica.html) */
+.grade-casos,
+.grade-questoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-5);
+  align-items: stretch;
+}
+
+.grade-questoes {
   margin-top: var(--esp-5);
-  margin-bottom: var(--esp-8);
 }
 
 .grade-flashcards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--esp-6);
+  gap: var(--esp-5);
   margin-top: var(--esp-8);
 }
 
+/* Bento Sobre, Contato e FAQ (contato.html) */
+.bento-sobre {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--esp-5);
+  margin-top: var(--esp-8);
+  align-items: stretch;
+}
+
+.bento-contato {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--esp-5);
+  align-items: start;
+}
+
 .faq-grade {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-4);
-  max-width: var(--largura-leitura);
-  margin: var(--esp-8) auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-5);
+  margin-top: var(--esp-8);
 }
 
 .rodape-grade {
@@ -111,18 +134,23 @@
 
 /* Media Queries Responsivas */
 @media (max-width: 1024px) {
-  .layout-conteudo-lateral {
+  .bento-catalogo-glossario,
+  .bento-sobre,
+  .bento-contato,
+  .grade-casos,
+  .grade-questoes {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .barra-lateral-glossario {
-    position: static;
-  }
-
   .grade-pilares,
+  .grade-materias,
   .grade-flashcards,
   .rodape-grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-span-2 {
+    grid-column: span 1;
   }
 }
 
@@ -165,9 +193,17 @@
   .grade-pilares,
   .grade-materias,
   .grade-cards,
+  .grade-casos,
+  .grade-questoes,
   .grade-flashcards,
+  .faq-grade,
   .rodape-grade {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-bento-largo,
+  .bento-span-2 {
+    grid-column: span 1;
   }
 
   .form-linha {

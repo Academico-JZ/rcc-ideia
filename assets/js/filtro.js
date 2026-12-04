@@ -37,8 +37,11 @@ function inicializarFiltros() {
   function aplicarFiltros() {
     const termo = normalizarTexto(campoBusca.value.trim());
     let totalVisiveis = 0;
+    let primeiroCardVisivel = null;
 
     cards.forEach(function (card) {
+      card.classList.remove("card-bento-largo");
+
       const textoCard = normalizarTexto(card.textContent);
       const disciplinaCard = card.dataset.disciplina || "";
       const nivelCard = card.dataset.nivel || "";
@@ -52,8 +55,15 @@ function inicializarFiltros() {
 
       if (visivel) {
         totalVisiveis++;
+        if (!primeiroCardVisivel) {
+          primeiroCardVisivel = card;
+        }
       }
     });
+
+    if (primeiroCardVisivel && totalVisiveis % 2 === 1) {
+      primeiroCardVisivel.classList.add("card-bento-largo");
+    }
 
     if (contadorResultados) {
       contadorResultados.textContent = `Exibindo ${totalVisiveis} de ${cards.length} módulos`;

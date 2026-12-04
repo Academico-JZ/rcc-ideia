@@ -39,17 +39,27 @@
   max-width: 420px;
 }
 
-/* Cards de Pilares e Módulos */
+/* Cards de Pilares e Módulos (Bento Tiles) */
 .card-pilar,
 .card-apostila {
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-md);
+  border-radius: var(--raio-lg);
   padding: var(--esp-6);
   box-shadow: var(--sombra-sm);
   transition: transform var(--transicao-rapida), box-shadow var(--transicao-rapida), border-color var(--transicao-rapida);
   display: flex;
   flex-direction: column;
+}
+
+.card-bento-largo {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--cor-superficie) 0%, var(--cor-primaria-suave) 100%);
+  border-color: var(--cor-sucesso-borda);
+}
+
+.bento-span-2 {
+  grid-column: span 2;
 }
 
 .card-apostila {
@@ -88,6 +98,7 @@
   border-radius: var(--raio-lg);
   padding: var(--esp-8);
   box-shadow: var(--sombra-sm);
+  margin-top: var(--esp-6);
 }
 
 .leitor-cabecalho {
@@ -118,15 +129,17 @@
   align-items: center;
 }
 
-/* Barra Lateral (Glossário) */
+/* Barra Lateral (Glossário Bento Tile) */
 .barra-lateral-glossario {
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-md);
+  border-radius: var(--raio-lg);
   padding: var(--esp-6);
-  position: sticky;
-  top: 92px;
   box-shadow: var(--sombra-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* Cards de Prática */
@@ -135,32 +148,28 @@
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
   padding: var(--esp-8);
-  margin-bottom: var(--esp-8);
   box-shadow: var(--sombra-sm);
-}
-
-.card-caso-clinico:last-child {
-  margin-bottom: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-questao {
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-md);
+  border-radius: var(--raio-lg);
   padding: var(--esp-6);
-  margin-bottom: var(--esp-6);
   box-shadow: var(--sombra-sm);
-}
-
-.card-questao:last-child {
-  margin-bottom: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-flashcard {
   background-color: var(--cor-superficie-escura);
   color: var(--cor-texto-claro);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--raio-md);
+  border-radius: var(--raio-lg);
   padding: var(--esp-6);
   box-shadow: var(--sombra-md);
   display: flex;
@@ -192,11 +201,10 @@
   margin-top: var(--esp-3);
 }
 
-/* Bloco Sobre, Formulário e FAQ */
-.bloco-sobre {
-  max-width: var(--largura-leitura);
-  margin-inline: auto;
-  margin-top: var(--esp-8);
+/* Bloco Sobre, Ficha Bento, Formulário, Guia e FAQ */
+.bloco-sobre,
+.card-ficha-academica,
+.card-guia-diagnostico {
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-lg);
@@ -204,13 +212,32 @@
   box-shadow: var(--sombra-sm);
 }
 
-.meta-sobre-lista {
-  margin-top: var(--esp-6);
-  padding-top: var(--esp-4);
-  border-top: 1px solid var(--cor-borda);
+.card-ficha-academica,
+.card-guia-diagnostico {
+  background: linear-gradient(160deg, var(--cor-superficie) 0%, var(--cor-primaria-suave) 100%);
+  height: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--esp-8);
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lista-passos-guia {
+  padding-left: var(--esp-5);
+  color: var(--cor-texto-mutado);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-bottom: var(--esp-5);
+}
+
+.lista-passos-guia li {
+  margin-bottom: var(--esp-3);
+}
+
+.meta-sobre-lista {
+  margin-top: var(--esp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
 }
 
 .meta-sobre-rotulo {
@@ -232,16 +259,15 @@
   border-radius: var(--raio-lg);
   padding: var(--esp-8);
   box-shadow: var(--sombra-md);
-  max-width: var(--largura-leitura);
-  margin-inline: auto;
 }
 
 .card-faq {
   background-color: var(--cor-superficie);
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-md);
+  border-radius: var(--raio-lg);
   padding: var(--esp-6);
   box-shadow: var(--sombra-sm);
+  height: 100%;
 }
 
 .card-faq p {
