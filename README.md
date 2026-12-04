@@ -5,7 +5,6 @@ Trabalho prático desenvolvido na disciplina de **Desenvolvimento Web I (RCC0218
 **Estudante:** Jairuzalôn Maguidiel Vieira  
 
 - **Repositório:** https://github.com/Academico-JZ/rcc-ideia
-- **Portal publicado (Vercel):** https://rcc-ideia.vercel.app/
 - **Portal publicado (GitHub Pages):** https://academico-jz.github.io/rcc-ideia/
 
 ---
