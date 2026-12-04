@@ -80,19 +80,21 @@
       </div>
     </section>
 
-    <!-- Layout Dividido: Conteúdo Central + Glossário Lateral (CSS Grid) -->
+    <!-- Catálogo Bento Grid + Glossário Lateral -->
     <section class="secao-sem-topo">
-      <div class="conteiner layout-conteudo-lateral">
+      <div class="conteiner">
+        <div class="cabecalho-secao">
+          <h2>Catálogo de Módulos & Glossário</h2>
+          <p>Explore os resumos por disciplina ao lado dos termos essenciais do ciclo clínico.</p>
+        </div>
 
-        <!-- Coluna Central: Catálogo de Apostilas e Prévia de Leitura -->
-        <div class="conteudo-central">
+        <div class="bento-catalogo-glossario">
+          <!-- Coluna Esquerda: Grade Bento de Módulos -->
+          <div class="conteudo-central">
+            <div class="grade-cards" id="lista-modulos">
 
-          <!-- Grade de Apostilas -->
-          <h2>Catálogo de Módulos</h2>
-          <div class="grade-cards" id="lista-modulos">
-
-            <!-- Apostila 1 -->
-            <article class="card-apostila" data-disciplina="imunologia" data-nivel="introdutorio">
+              <!-- Apostila 1 (Destaque Bento 2 colunas) -->
+              <article class="card-apostila card-bento-largo" data-disciplina="imunologia" data-nivel="introdutorio">
               <div class="card-topo">
                 <span class="card-tag">#IMUNO</span>
                 <span class="card-nivel">Introdutório</span>
@@ -172,185 +174,186 @@
             </article>
           </div>
 
-          <div id="mensagem-sem-resultados" class="estado-vazio" role="status" aria-live="polite" hidden>
-            <p>Nenhum módulo encontrado para os filtros informados.</p>
-            <button type="button" id="btn-resetar-busca" class="btn btn-sm btn-primario">Mostrar todos os módulos</button>
+            <div id="mensagem-sem-resultados" class="estado-vazio" role="status" aria-live="polite" hidden>
+              <p>Nenhum módulo encontrado para os filtros informados.</p>
+              <button type="button" id="btn-resetar-busca" class="btn btn-sm btn-primario">Mostrar todos os módulos</button>
+            </div>
           </div>
 
-          <!-- Leitor Web de Prévia Gratuita da Apostila -->
-          <article class="leitor-previa" id="leitor-amostra">
-            <div class="leitor-cabecalho">
-              <div class="hero-selos">
-                <span class="badge badge-destaque">Prévia Gratuita Aberta</span>
-                <span class="badge">Capítulo 01 // Imunologia Básica</span>
-              </div>
-              <h2>Mecanismos de Defesa: Imunidade Inata e Adaptativa</h2>
-              <p class="leitor-subtitulo">
-                Texto condensado e estruturado para consulta acadêmica e preparação para provas teóricas.
+          <!-- Barra Lateral Semântica: Glossário e Bibliografia (<aside>) -->
+          <aside class="barra-lateral-glossario" aria-labelledby="titulo-glossario">
+            <div>
+              <h3 id="titulo-glossario">Glossário Médico-Veterinário</h3>
+              <p class="glossario-intro">
+                Termos técnicos indispensáveis para a compreensão do ciclo clínico.
               </p>
+
+              <dl>
+                <div class="item-glossario">
+                  <dt>Antígeno</dt>
+                  <dd>Qualquer substância estranha capaz de se ligar especificamente a anticorpos ou receptores de linfócitos.</dd>
+                </div>
+
+                <div class="item-glossario">
+                  <dt>Opsonização</dt>
+                  <dd>Processo em que anticorpos ou frações do complemento (C3b) revestem o patógeno, facilitando sua fagocitose.</dd>
+                </div>
+
+                <div class="item-glossario">
+                  <dt>Diapedese</dt>
+                  <dd>Migração ativa de leucócitos através dos poros da parede endotelial em direção ao tecido inflamado.</dd>
+                </div>
+
+                <div class="item-glossario">
+                  <dt>Apoptose</dt>
+                  <dd>Morte celular programada sem rompimento de membrana e sem deflagrar resposta inflamatória tecidual.</dd>
+                </div>
+
+                <div class="item-glossario">
+                  <dt>Biodisponibilidade</dt>
+                  <dd>Fração do fármaco administrado que alcança inalterada a circulação sistêmica do animal.</dd>
+                </div>
+              </dl>
             </div>
 
-            <section>
-              <h3>1. A Primeira Linha de Defesa do Paciente Animal</h3>
-              <p>
-                A <strong>imunidade inata</strong> constitui o conjunto de barreiras físicas (pele intacta, muco e epitélio ciliado), químicas (ácido clorídrico estomacal e lisozima lacrimal) e celulares que estão operacionais desde o nascimento do animal. Diferente da resposta adaptativa, ela não exige sensibilização antigênica prévia e atua em minutos ou poucas horas após a agressão tecidual.
-              </p>
-              <p>
-                Os principais agentes celulares envolvidos na fase aguda são os <strong>neutrófilos</strong> (primeiros a migrar por diapedese) e os <strong>macrófagos teciduais</strong>, que realizam a fagocitose mediada por receptores de reconhecimento de padrões (PRRs), ativando a liberação de citocinas pró-inflamatórias (como TNF-alfa e IL-1).
-              </p>
-            </section>
-
-            <!-- Bloco de Anotações Privadas do Estudante -->
-            <div class="bloco-anotacoes">
-              <h4>📝 Bloco de Notas Pessoais de Estudo</h4>
-              <p class="bloco-anotacoes-dica">
-                Registre seus lembretes sobre o capítulo. O texto é salvo automaticamente no seu navegador.
-              </p>
-              <label for="bloco-notas" class="sr-only">Anotações pessoais de estudo</label>
-              <textarea id="bloco-notas" class="campo-textarea" rows="3" placeholder="Digite suas anotações aqui (ex: lembrar que macrófagos fazem ligação com a imunidade adaptativa apresentando antígenos via MHC classe II)..."></textarea>
-              <div class="nota-rodape">
-                <span id="status-notas" aria-live="polite">Anotações salvas automaticamente neste navegador.</span>
-                <button type="button" id="btn-limpar-notas" class="btn btn-sm btn-secundario">Limpar notas</button>
-              </div>
+            <div class="glossario-fontes">
+              <h4>Fontes Recomendadas</h4>
+              <ul class="lista-fontes">
+                <li>TIZARD, I. R. Imunologia Veterinária. 10ª ed.</li>
+                <li>SPINOSA, H. S. Farmacologia Veterinária. 6ª ed.</li>
+                <li>ZACHARY, J. F. Bases da Patologia. 6ª ed.</li>
+              </ul>
             </div>
-
-            <!-- Quadros Comparativos em Tabela Semântica -->
-            <section class="leitor-secao">
-              <h3>2. Quadros Comparativos de Alta Retenção</h3>
-              <p>
-                Em provas acadêmicas de Medicina Veterinária, a distinção entre os tipos de resposta biológica é cobrada com frequência. Analise os critérios objetivos na tabela abaixo:
-              </p>
-
-              <!-- Tabela 1: Inata vs Adaptativa -->
-              <h4>Quadro 01: Comparativo entre Imunidade Inata e Adaptativa</h4>
-              <div class="tabela-conteiner">
-                <table class="tabela-comparativa">
-                  <thead>
-                    <tr>
-                      <th scope="col">Critério de Avaliação</th>
-                      <th scope="col">Imunidade Inata</th>
-                      <th scope="col">Imunidade Adaptativa</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Tempo de Resposta</th>
-                      <td>Imediato (minutos a horas após o contato)</td>
-                      <td>Tardio (dias ou semanas no primeiro contato)</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Especificidade</th>
-                      <td>Reconhece padrões moleculares amplos (PAMPs)</td>
-                      <td>Alta especificidade para epítopos antigênicos únicos</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Memória Imunológica</th>
-                      <td>Ausente (responde sempre com a mesma intensidade)</td>
-                      <td>Presente (respostas secundárias mais rápidas e potentes)</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Células Principais</th>
-                      <td>Neutrófilos, Macrófagos, Células NK e Eosinófilos</td>
-                      <td>Linfócitos T (CD4+ e CD8+) e Linfócitos B (Plasmócitos)</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Mediadores Solúveis</th>
-                      <td>Sistema Complemento, Lisozimas e Citocinas inatas</td>
-                      <td>Anticorpos (Imunoglobulinas: IgG, IgM, IgA, IgE)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <!-- Tabela 2: Inflamação Aguda vs Crônica -->
-              <h4>Quadro 02: Resposta Inflamatória Aguda vs. Crônica</h4>
-              <div class="tabela-conteiner">
-                <table class="tabela-comparativa">
-                  <thead>
-                    <tr>
-                      <th scope="col">Característica Patológica</th>
-                      <th scope="col">Inflamação Aguda</th>
-                      <th scope="col">Inflamação Crônica</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Duração do Processo</th>
-                      <td>Curta (dias a semanas)</td>
-                      <td>Prolongada (meses a anos)</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Infiltrado Predominante</th>
-                      <td>Neutrófilos e edema rico em proteínas</td>
-                      <td>Macrófagos, Linfócitos e Plasmócitos</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Sinais Cardinais</th>
-                      <td>Evidentes (Calor, rubor, tumor, dor e perda de função)</td>
-                      <td>Atenuados ou ausentes clinicamente</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Desfecho Tecidual</th>
-                      <td>Resolução completa ou formação de exsudato purulento</td>
-                      <td>Destruição tecidual acentuada, angiogênese e fibrose</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <div class="leitor-acoes">
-              <a href="pratica.html" class="btn btn-primario">Resolver Casos Clínicos Deste Capítulo</a>
-              <a href="contato.html" class="btn btn-secundario">Enviar Dúvida ou Sugestão</a>
-            </div>
-          </article>
-
+          </aside>
         </div>
 
-        <!-- Barra Lateral Semântica: Glossário e Bibliografia (<aside>) -->
-        <aside class="barra-lateral-glossario" aria-labelledby="titulo-glossario">
-          <h3 id="titulo-glossario">Glossário Médico-Veterinário</h3>
-          <p class="glossario-intro">
-            Termos técnicos indispensáveis para a compreensão do ciclo clínico.
-          </p>
-
-          <dl>
-            <div class="item-glossario">
-              <dt>Antígeno</dt>
-              <dd>Qualquer substância estranha capaz de se ligar especificamente a anticorpos ou receptores de linfócitos.</dd>
+        <!-- Leitor Web de Prévia Gratuita (Largura total 1200px) -->
+        <article class="leitor-previa" id="leitor-amostra">
+          <div class="leitor-cabecalho">
+            <div class="hero-selos">
+              <span class="badge badge-destaque">Prévia Gratuita Aberta</span>
+              <span class="badge">Capítulo 01 // Imunologia Básica</span>
             </div>
-
-            <div class="item-glossario">
-              <dt>Opsonização</dt>
-              <dd>Processo em que anticorpos ou frações do complemento (C3b) revestem o patógeno, facilitando sua fagocitose.</dd>
-            </div>
-
-            <div class="item-glossario">
-              <dt>Diapedese</dt>
-              <dd>Migração ativa de leucócitos através dos poros da parede endotelial em direção ao tecido inflamado.</dd>
-            </div>
-
-            <div class="item-glossario">
-              <dt>Apoptose</dt>
-              <dd>Morte celular programada sem rompimento de membrana e sem deflagrar resposta inflamatória tecidual.</dd>
-            </div>
-
-            <div class="item-glossario">
-              <dt>Biodisponibilidade</dt>
-              <dd>Fração do fármaco administrado que alcança inalterada a circulação sistêmica do animal.</dd>
-            </div>
-          </dl>
-
-          <div class="glossario-fontes">
-            <h4>Fontes Recomendadas</h4>
-            <ul class="lista-fontes">
-              <li>TIZARD, I. R. Imunologia Veterinária. 10ª ed.</li>
-              <li>SPINOSA, H. S. Farmacologia Veterinária. 6ª ed.</li>
-              <li>ZACHARY, J. F. Bases da Patologia. 6ª ed.</li>
-            </ul>
+            <h2>Mecanismos de Defesa: Imunidade Inata e Adaptativa</h2>
+            <p class="leitor-subtitulo">
+              Texto condensado e estruturado para consulta acadêmica e preparação para provas teóricas.
+            </p>
           </div>
-        </aside>
 
+          <section>
+            <h3>1. A Primeira Linha de Defesa do Paciente Animal</h3>
+            <p>
+              A <strong>imunidade inata</strong> constitui o conjunto de barreiras físicas (pele intacta, muco e epitélio ciliado), químicas (ácido clorídrico estomacal e lisozima lacrimal) e celulares que estão operacionais desde o nascimento do animal. Diferente da resposta adaptativa, ela não exige sensibilização antigênica prévia e atua em minutos ou poucas horas após a agressão tecidual.
+            </p>
+            <p>
+              Os principais agentes celulares envolvidos na fase aguda são os <strong>neutrófilos</strong> (primeiros a migrar por diapedese) e os <strong>macrófagos teciduais</strong>, que realizam a fagocitose mediada por receptores de reconhecimento de padrões (PRRs), ativando a liberação de citocinas pró-inflamatórias (como TNF-alfa e IL-1).
+            </p>
+          </section>
+
+          <!-- Bloco de Anotações Privadas do Estudante -->
+          <div class="bloco-anotacoes">
+            <h4>📝 Bloco de Notas Pessoais de Estudo</h4>
+            <p class="bloco-anotacoes-dica">
+              Registre seus lembretes sobre o capítulo. O texto é salvo automaticamente no seu navegador.
+            </p>
+            <label for="bloco-notas" class="sr-only">Anotações pessoais de estudo</label>
+            <textarea id="bloco-notas" class="campo-textarea" rows="3" placeholder="Digite suas anotações aqui (ex: lembrar que macrófagos fazem ligação com a imunidade adaptativa apresentando antígenos via MHC classe II)..."></textarea>
+            <div class="nota-rodape">
+              <span id="status-notas" aria-live="polite">Anotações salvas automaticamente neste navegador.</span>
+              <button type="button" id="btn-limpar-notas" class="btn btn-sm btn-secundario">Limpar notas</button>
+            </div>
+          </div>
+
+          <!-- Quadros Comparativos em Tabela Semântica -->
+          <section class="leitor-secao">
+            <h3>2. Quadros Comparativos de Alta Retenção</h3>
+            <p>
+              Em provas acadêmicas de Medicina Veterinária, a distinção entre os tipos de resposta biológica é cobrada com frequência. Analise os critérios objetivos na tabela abaixo:
+            </p>
+
+            <!-- Tabela 1: Inata vs Adaptativa -->
+            <h4>Quadro 01: Comparativo entre Imunidade Inata e Adaptativa</h4>
+            <div class="tabela-conteiner">
+              <table class="tabela-comparativa">
+                <thead>
+                  <tr>
+                    <th scope="col">Critério de Avaliação</th>
+                    <th scope="col">Imunidade Inata</th>
+                    <th scope="col">Imunidade Adaptativa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Tempo de Resposta</th>
+                    <td>Imediato (minutos a horas após o contato)</td>
+                    <td>Tardio (dias ou semanas no primeiro contato)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Especificidade</th>
+                    <td>Reconhece padrões moleculares amplos (PAMPs)</td>
+                    <td>Alta especificidade para epítopos antigênicos únicos</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Memória Imunológica</th>
+                    <td>Ausente (responde sempre com a mesma intensidade)</td>
+                    <td>Presente (respostas secundárias mais rápidas e potentes)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Células Principais</th>
+                    <td>Neutrófilos, Macrófagos, Células NK e Eosinófilos</td>
+                    <td>Linfócitos T (CD4+ e CD8+) e Linfócitos B (Plasmócitos)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mediadores Solúveis</th>
+                    <td>Sistema Complemento, Lisozimas e Citocinas inatas</td>
+                    <td>Anticorpos (Imunoglobulinas: IgG, IgM, IgA, IgE)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tabela 2: Inflamação Aguda vs Crônica -->
+            <h4>Quadro 02: Resposta Inflamatória Aguda vs. Crônica</h4>
+            <div class="tabela-conteiner">
+              <table class="tabela-comparativa">
+                <thead>
+                  <tr>
+                    <th scope="col">Característica Patológica</th>
+                    <th scope="col">Inflamação Aguda</th>
+                    <th scope="col">Inflamação Crônica</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Duração do Processo</th>
+                    <td>Curta (dias a semanas)</td>
+                    <td>Prolongada (meses a anos)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Infiltrado Predominante</th>
+                    <td>Neutrófilos e edema rico em proteínas</td>
+                    <td>Macrófagos, Linfócitos e Plasmócitos</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sinais Cardinais</th>
+                    <td>Evidentes (Calor, rubor, tumor, dor e perda de função)</td>
+                    <td>Atenuados ou ausentes clinicamente</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Desfecho Tecidual</th>
+                    <td>Resolução completa ou formação de exsudato purulento</td>
+                    <td>Destruição tecidual acentuada, angiogênese e fibrose</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="leitor-acoes">
+            <a href="pratica.html" class="btn btn-primario">Resolver Casos Clínicos Deste Capítulo</a>
+            <a href="contato.html" class="btn btn-secundario">Enviar Dúvida ou Sugestão</a>
+          </div>
+        </article>
       </div>
     </section>
 
