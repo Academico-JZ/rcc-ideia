@@ -23,14 +23,14 @@
 
       <nav class="navegacao-menu" aria-label="Navegação Principal">
         <a href="index.html" class="navegacao-link">Início</a>
-        <a href="conteudos.html" class="navegacao-link">Biblioteca & Amostras</a>
-        <a href="pratica.html" class="navegacao-link">Casos Clínicos & Questões</a>
-        <a href="contato.html" class="navegacao-link ativo">Diagnóstico & Sobre</a>
+        <a href="conteudos.html" class="navegacao-link">Resumos das Matérias</a>
+        <a href="pratica.html" class="navegacao-link">Exercícios & Casos</a>
+        <a href="contato.html" class="navegacao-link ativo">Dúvidas & Contato</a>
       </nav>
 
       <div class="cabecalho-acoes">
-        <button type="button" class="btn-tema" id="btn-tema" title="Alternar tema visual (Planejado para Versão 2)">
-          <span>Modo Escuro (V2)</span>
+        <button type="button" class="btn-tema" id="btn-tema" title="Alternar entre tema claro e escuro" aria-pressed="false">
+          <span>Modo Escuro</span>
         </button>
       </div>
     </div>
@@ -88,18 +88,20 @@
         </div>
 
         <div class="form-contato-conteiner">
-          <form id="form-studyvet" action="#" method="post">
+          <form id="form-studyvet" action="#" method="post" novalidate>
 
             <!-- Linha 1: Nome e E-mail -->
             <div class="form-linha">
               <div class="form-grupo">
                 <label for="campo-nome">Nome Completo *</label>
-                <input type="text" id="campo-nome" name="nome" class="campo-texto" placeholder="Ex: Lucas Silva Santos" required>
+                <input type="text" id="campo-nome" name="nome" class="campo-texto" placeholder="Ex: Lucas Silva Santos" required minlength="3">
+                <span class="mensagem-erro" id="erro-nome" role="alert"></span>
               </div>
 
               <div class="form-grupo">
                 <label for="campo-email">E-mail Universitário *</label>
                 <input type="email" id="campo-email" name="email" class="campo-texto" placeholder="Ex: lucas.silva@universidade.edu.br" required>
+                <span class="mensagem-erro" id="erro-email" role="alert"></span>
               </div>
             </div>
 
@@ -125,6 +127,7 @@
                   <option value="9">9º Semestre (Hospital-Escola / Estágio)</option>
                   <option value="10">10º Semestre (Concluinte / Residência)</option>
                 </select>
+                <span class="mensagem-erro" id="erro-semestre" role="alert"></span>
               </div>
             </div>
 
@@ -145,6 +148,7 @@
                   <span>Avançado (focado em residência e concursos)</span>
                 </label>
               </div>
+              <span class="mensagem-erro" id="erro-nivel" role="alert"></span>
             </div>
 
             <!-- Áreas de Maior Dificuldade (Checkboxes) -->
@@ -177,10 +181,11 @@
             <!-- Mensagem ou Dúvida (Textarea) -->
             <div class="form-grupo" style="margin-top: 1rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                <label for="campo-mensagem" style="margin-bottom: 0;">Mensagem, Dúvida ou Sugestão de Tema</label>
-                <span id="contador-caracteres" style="font-size: 0.8rem; color: var(--cor-texto-mutado);">0 / 500 caracteres (V2)</span>
+                <label for="campo-mensagem" style="margin-bottom: 0;">Mensagem, Dúvida ou Sugestão de Tema *</label>
+                <span id="contador-caracteres" style="font-size: 0.8rem; color: var(--cor-texto-mutado);">0 / 500 caracteres</span>
               </div>
-              <textarea id="campo-mensagem" name="mensagem" class="campo-textarea" rows="4" maxlength="500" placeholder="Escreva aqui sua dúvida acadêmica, sugestão de apostila ou comentário sobre o projeto StudyVet..."></textarea>
+              <textarea id="campo-mensagem" name="mensagem" class="campo-textarea" rows="4" maxlength="500" placeholder="Escreva aqui sua dúvida acadêmica, sugestão de apostila ou comentário sobre o projeto StudyVet..." required></textarea>
+              <span class="mensagem-erro" id="erro-mensagem" role="alert"></span>
             </div>
 
             <!-- Botão de Envio -->
@@ -192,6 +197,8 @@
               Seus dados serão tratados com privacidade exclusivamente para fins de orientação de estudos acadêmicos.
             </p>
           </form>
+
+          <div id="feedback-formulario" class="feedback-sucesso-form" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
     </section>
@@ -209,23 +216,23 @@
 
         <div class="faq-grade" style="max-width: 800px; margin-inline: auto;">
           <article class="card-faq">
-            <h4>1. O acesso aos resumos e materiais didáticos expira?</h4>
+            <h4>1. O acesso aos resumos e materiais do portal é gratuito?</h4>
             <p>
-              Não. O acesso às apostilas e materiais adquiridos é vitalício, incluindo o direito de download dos PDFs em alta resolução para estudo offline em tablets e computadores pessoais.
+              Sim. Todos os resumos, tabelas comparativas, casos clínicos e flashcards publicados no StudyVet são abertos para consulta livre e estudo em computadores, tablets ou celulares.
             </p>
           </article>
 
           <article class="card-faq">
-            <h4>2. Consigo imprimir as apostilas e visualizar no tablet/celular?</h4>
+            <h4>2. Consigo imprimir os resumos e visualizar no tablet/celular?</h4>
             <p>
-              Sim! Todos os materiais em PDF são formatados e diagramados em alta resolução, pensados especialmente para anotações manuais em tablets (GoodNotes, Notability, Samsung Notes) ou para impressão nítida em papel A4.
+              Sim! O layout responsivo se adapta à tela de celulares e tablets, facilitando a leitura rápida entre aulas e a revisão antes de provas.
             </p>
           </article>
 
           <article class="card-faq">
-            <h4>3. Como recebo os módulos e apostilas selecionadas?</h4>
+            <h4>3. Como acompanhar novos resumos e sugerir novos temas?</h4>
             <p>
-              Assim que o cadastro e a seleção do módulo são confirmados, os links para o leitor web integrado e para os downloads dos arquivos são disponibilizados imediatamente no seu e-mail cadastrado.
+              Basta preencher o formulário acima informando o semestre atual e as matérias de maior dificuldade. As sugestões ajudam a priorizar os próximos módulos da biblioteca.
             </p>
           </article>
 
@@ -258,10 +265,10 @@
         <div class="rodape-coluna">
           <h4>Navegação</h4>
           <ul class="rodape-lista">
-            <li><a href="index.html">Início (Apresentação)</a></li>
-            <li><a href="conteudos.html">Biblioteca & Amostras Gratuitas</a></li>
-            <li><a href="pratica.html">Casos Clínicos & Questões</a></li>
-            <li><a href="contato.html">Diagnóstico & Sobre o Projeto</a></li>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="conteudos.html">Resumos das Matérias</a></li>
+            <li><a href="pratica.html">Exercícios & Casos</a></li>
+            <li><a href="contato.html">Dúvidas & Contato</a></li>
           </ul>
         </div>
 
@@ -278,10 +285,13 @@
         <div class="rodape-coluna">
           <h4>Informações Acadêmicas</h4>
           <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
-            <strong>Disciplina:</strong> Desenvolvimento Web 1 (IFC)
+            <strong>Disciplina:</strong> Desenvolvimento Web I (IFC)
+          </p>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
+            <strong>Entrega:</strong> Versão 2 (HTML5, CSS3 e JavaScript)
           </p>
           <p style="font-size: 0.85rem; color: #94a3b8;">
-            <strong>Entrega:</strong> Versão 1 (HTML5 e CSS3)
+            <strong>Autor:</strong> Jairuzalôn M. Vieira
           </p>
         </div>
       </div>
@@ -297,5 +307,11 @@
     </div>
   </footer>
 
+  <button type="button" id="btn-topo" class="btn btn-primario btn-sm btn-topo" aria-label="Voltar ao topo da página" hidden>
+    ↑ Topo
+  </button>
+
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/validacao.js" defer></script>
 </body>
 </html>

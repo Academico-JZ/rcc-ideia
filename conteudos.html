@@ -23,14 +23,14 @@
 
       <nav class="navegacao-menu" aria-label="Navegação Principal">
         <a href="index.html" class="navegacao-link">Início</a>
-        <a href="conteudos.html" class="navegacao-link ativo">Biblioteca & Amostras</a>
-        <a href="pratica.html" class="navegacao-link">Casos Clínicos & Questões</a>
-        <a href="contato.html" class="navegacao-link">Diagnóstico & Sobre</a>
+        <a href="conteudos.html" class="navegacao-link ativo">Resumos das Matérias</a>
+        <a href="pratica.html" class="navegacao-link">Exercícios & Casos</a>
+        <a href="contato.html" class="navegacao-link">Dúvidas & Contato</a>
       </nav>
 
       <div class="cabecalho-acoes">
-        <button type="button" class="btn-tema" id="btn-tema" title="Alternar tema visual (Planejado para Versão 2)">
-          <span>Modo Escuro (V2)</span>
+        <button type="button" class="btn-tema" id="btn-tema" title="Alternar entre tema claro e escuro" aria-pressed="false">
+          <span>Modo Escuro</span>
         </button>
       </div>
     </div>
@@ -56,20 +56,25 @@
 
           <div class="filtros-grupo" style="margin-bottom: 0.75rem;">
             <span class="filtro-rotulo">Disciplinas:</span>
-            <button type="button" class="btn-filtro ativo">Todas</button>
-            <button type="button" class="btn-filtro">Imunologia</button>
-            <button type="button" class="btn-filtro">Farmacologia</button>
-            <button type="button" class="btn-filtro">Patologia</button>
-            <button type="button" class="btn-filtro">Neurologia</button>
-            <button type="button" class="btn-filtro">Bioquímica</button>
+            <button type="button" class="btn-filtro ativo" data-disciplina="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="btn-filtro" data-disciplina="imunologia" aria-pressed="false">Imunologia</button>
+            <button type="button" class="btn-filtro" data-disciplina="farmacologia" aria-pressed="false">Farmacologia</button>
+            <button type="button" class="btn-filtro" data-disciplina="patologia" aria-pressed="false">Patologia</button>
+            <button type="button" class="btn-filtro" data-disciplina="neurologia" aria-pressed="false">Neurologia</button>
+            <button type="button" class="btn-filtro" data-disciplina="bioquimica" aria-pressed="false">Bioquímica</button>
           </div>
 
           <div class="filtros-grupo">
             <span class="filtro-rotulo">Dificuldade:</span>
-            <button type="button" class="btn-filtro ativo">Todos os Níveis</button>
-            <button type="button" class="btn-filtro">Introdutório</button>
-            <button type="button" class="btn-filtro">Intermediário</button>
-            <button type="button" class="btn-filtro">Avançado</button>
+            <button type="button" class="btn-filtro ativo" data-nivel="todos" aria-pressed="true">Todos os Níveis</button>
+            <button type="button" class="btn-filtro" data-nivel="introdutorio" aria-pressed="false">Introdutório</button>
+            <button type="button" class="btn-filtro" data-nivel="intermediario" aria-pressed="false">Intermediário</button>
+            <button type="button" class="btn-filtro" data-nivel="avancado" aria-pressed="false">Avançado</button>
+          </div>
+
+          <div class="barra-resultado-filtro">
+            <p id="contador-resultados" aria-live="polite">Exibindo 5 de 5 módulos</p>
+            <button type="button" id="btn-limpar-filtros" class="btn btn-sm btn-secundario" hidden>Limpar filtros</button>
           </div>
         </div>
       </div>
@@ -84,10 +89,10 @@
 
           <!-- Grade de Apostilas -->
           <h2>Catálogo de Módulos</h2>
-          <div class="grade-cards" style="margin-bottom: 3.5rem;">
+          <div class="grade-cards" id="lista-modulos" style="margin-bottom: 2rem;">
 
             <!-- Apostila 1 -->
-            <article class="card-apostila">
+            <article class="card-apostila" data-disciplina="imunologia" data-nivel="introdutorio">
               <div class="card-topo">
                 <span class="card-tag">#IMUNO</span>
                 <span class="card-nivel">Introdutório</span>
@@ -103,7 +108,7 @@
             </article>
 
             <!-- Apostila 2 -->
-            <article class="card-apostila">
+            <article class="card-apostila" data-disciplina="farmacologia" data-nivel="intermediario">
               <div class="card-topo">
                 <span class="card-tag">#POSOLOGIA</span>
                 <span class="card-nivel">Intermediário</span>
@@ -114,12 +119,12 @@
               </p>
               <div class="card-rodape">
                 <span class="card-meta">8 Capítulos</span>
-                <a href="contato.html" class="btn btn-sm btn-secundario">Solicitar Módulo</a>
+                <a href="contato.html" class="btn btn-sm btn-secundario">Sugerir Tópico</a>
               </div>
             </article>
 
             <!-- Apostila 3 -->
-            <article class="card-apostila">
+            <article class="card-apostila" data-disciplina="patologia" data-nivel="intermediario">
               <div class="card-topo">
                 <span class="card-tag">#MORFOLOGIA</span>
                 <span class="card-nivel">Intermediário</span>
@@ -130,12 +135,12 @@
               </p>
               <div class="card-rodape">
                 <span class="card-meta">10 Capítulos</span>
-                <a href="contato.html" class="btn btn-sm btn-secundario">Solicitar Módulo</a>
+                <a href="contato.html" class="btn btn-sm btn-secundario">Sugerir Tópico</a>
               </div>
             </article>
 
             <!-- Apostila 4 -->
-            <article class="card-apostila">
+            <article class="card-apostila" data-disciplina="neurologia" data-nivel="intermediario">
               <div class="card-topo">
                 <span class="card-tag">#NEURO</span>
                 <span class="card-nivel">Intermediário</span>
@@ -146,9 +151,30 @@
               </p>
               <div class="card-rodape">
                 <span class="card-meta">6 Capítulos</span>
-                <a href="contato.html" class="btn btn-sm btn-secundario">Solicitar Módulo</a>
+                <a href="contato.html" class="btn btn-sm btn-secundario">Sugerir Tópico</a>
               </div>
             </article>
+
+            <!-- Apostila 5 -->
+            <article class="card-apostila" data-disciplina="bioquimica" data-nivel="avancado">
+              <div class="card-topo">
+                <span class="card-tag">#BIOQUÍMICA</span>
+                <span class="card-nivel">Avançado</span>
+              </div>
+              <h3>Bioquímica Veterinária & Metabolismo</h3>
+              <p>
+                Ciclo da ureia e exigência de arginina e taurina em felinos, cetose em ruminantes, perfil enzimático hepático e equilíbrio ácido-base.
+              </p>
+              <div class="card-rodape">
+                <span class="card-meta">7 Capítulos</span>
+                <a href="pratica.html#titulo-flashcards" class="btn btn-sm btn-secundario">Ver Flashcards</a>
+              </div>
+            </article>
+          </div>
+
+          <div id="mensagem-sem-resultados" class="estado-vazio" role="status" aria-live="polite" hidden>
+            <p>Nenhum módulo encontrado para os filtros informados.</p>
+            <button type="button" id="btn-resetar-busca" class="btn btn-sm btn-primario">Mostrar todos os módulos</button>
           </div>
 
           <!-- Leitor Web de Prévia Gratuita da Apostila -->
@@ -178,9 +204,14 @@
             <div class="bloco-anotacoes">
               <h4>📝 Bloco de Notas Pessoais de Estudo</h4>
               <p style="font-size: 0.88rem; color: var(--cor-alerta-texto); margin-bottom: 0.5rem;">
-                Utilize este espaço para registrar seus insights do capítulo. (Na Versão 2, estas anotações serão salvas automaticamente no seu navegador via <code>localStorage</code>).
+                Registre seus lembretes sobre o capítulo. O texto é salvo automaticamente no seu navegador.
               </p>
+              <label for="bloco-notas" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Anotações pessoais de estudo</label>
               <textarea id="bloco-notas" class="campo-textarea" rows="3" placeholder="Digite suas anotações aqui (ex: lembrar que macrófagos fazem ligação com a imunidade adaptativa apresentando antígenos via MHC classe II)..."></textarea>
+              <div class="nota-rodape">
+                <span id="status-notas" aria-live="polite">Anotações salvas automaticamente neste navegador.</span>
+                <button type="button" id="btn-limpar-notas" class="btn btn-sm btn-secundario">Limpar notas</button>
+              </div>
             </div>
 
             <!-- Quadros Comparativos em Tabela Semântica -->
@@ -270,7 +301,7 @@
 
             <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
               <a href="pratica.html" class="btn btn-primario">Resolver Casos Clínicos Deste Capítulo</a>
-              <a href="contato.html" class="btn btn-secundario">Adquirir Apostila Completa</a>
+              <a href="contato.html" class="btn btn-secundario">Enviar Dúvida ou Sugestão</a>
             </div>
           </article>
 
@@ -342,10 +373,10 @@
         <div class="rodape-coluna">
           <h4>Navegação</h4>
           <ul class="rodape-lista">
-            <li><a href="index.html">Início (Apresentação)</a></li>
-            <li><a href="conteudos.html">Biblioteca & Amostras Gratuitas</a></li>
-            <li><a href="pratica.html">Casos Clínicos & Questões</a></li>
-            <li><a href="contato.html">Diagnóstico & Sobre o Projeto</a></li>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="conteudos.html">Resumos das Matérias</a></li>
+            <li><a href="pratica.html">Exercícios & Casos</a></li>
+            <li><a href="contato.html">Dúvidas & Contato</a></li>
           </ul>
         </div>
 
@@ -363,10 +394,13 @@
         <div class="rodape-coluna">
           <h4>Informações Acadêmicas</h4>
           <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
-            <strong>Disciplina:</strong> Desenvolvimento Web 1 (IFC)
+            <strong>Disciplina:</strong> Desenvolvimento Web I (IFC)
+          </p>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
+            <strong>Entrega:</strong> Versão 2 (HTML5, CSS3 e JavaScript)
           </p>
           <p style="font-size: 0.85rem; color: #94a3b8;">
-            <strong>Entrega:</strong> Versão 1 (HTML5 e CSS3)
+            <strong>Autor:</strong> Jairuzalôn M. Vieira
           </p>
         </div>
       </div>
@@ -382,5 +416,11 @@
     </div>
   </footer>
 
+  <button type="button" id="btn-topo" class="btn btn-primario btn-sm btn-topo" aria-label="Voltar ao topo da página" hidden>
+    ↑ Topo
+  </button>
+
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/filtro.js" defer></script>
 </body>
 </html>
