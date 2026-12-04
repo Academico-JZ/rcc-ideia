@@ -3,256 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="StudyVet — Portal de estudos e materiais de revisão de Medicina Veterinária para estudantes do IFC.">
   <title>StudyVet | Portal de Estudos em Medicina Veterinária</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a3622'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='50' font-weight='800' fill='%23ffffff'>SV</text></svg>">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/css/global.css">
 </head>
 <body>
-
-  <!-- Cabeçalho Principal e Menu de Navegação -->
-  <header class="cabecalho-principal">
+  <header class="cabecalho">
     <div class="conteiner cabecalho-barra">
-      <a href="index.html" class="marca-link" title="StudyVet - Página Inicial">
-        <div class="marca-icone" aria-hidden="true">SV</div>
-        <div class="marca-texto">
-          <span class="marca-titulo">StudyVet</span>
-          <span class="marca-sub">Medicina Veterinária</span>
-        </div>
+      <a href="index.html" class="marca">
+        <span class="marca-icone" aria-hidden="true">SV</span>
+        <span>StudyVet</span>
       </a>
-
-      <nav class="navegacao-menu" aria-label="Navegação Principal">
-        <a href="index.html" class="navegacao-link ativo">Início</a>
-        <a href="conteudos.html" class="navegacao-link">Resumos das Matérias</a>
-        <a href="pratica.html" class="navegacao-link">Exercícios & Casos</a>
-        <a href="contato.html" class="navegacao-link">Dúvidas & Contato</a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="conteudos.html">Resumos</a>
+        <a href="pratica.html">Prática</a>
+        <a href="contato.html">Contato</a>
       </nav>
-
-      <div class="cabecalho-acoes">
-        <button type="button" class="btn-tema" id="btn-tema" title="Alternar tema visual (Planejado para Versão 2)">
-          <span>Modo Escuro (V2)</span>
-        </button>
-      </div>
+      <button type="button" id="btn-tema" class="btn-tema" aria-pressed="false">Modo Escuro</button>
     </div>
   </header>
 
-  <main class="conteudo-principal">
-
-    <!-- Seção Hero: Apresentação Simples do Portal -->
-    <section class="hero" aria-labelledby="titulo-hero">
-      <div class="conteiner hero-grade">
-        <div class="hero-conteudo">
-          <div class="hero-selos">
-            <span class="badge">Projeto Acadêmico</span>
-            <span class="badge">Material Aberto</span>
-          </div>
-
-          <h1 id="titulo-hero">Resumos e guias de estudo de Medicina Veterinária.</h1>
-          <p class="lead">
-            Um portal criado para organizar anotações, mapas mentais e questões de revisão das principais matérias da graduação, ajudando no acompanhamento das aulas e preparação para as provas.
-          </p>
-
-          <div class="hero-botoes">
-            <a href="conteudos.html" class="btn btn-primario">Ver Resumos Disponíveis</a>
-            <a href="pratica.html" class="btn btn-secundario">Praticar com Questões</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="card-hero-mockup">
-            <div class="mockup-cabecalho">
-              <div>
-                <strong>Apostila em Destaque</strong>
-                <p style="font-size: 0.8rem; color: var(--cor-texto-mutado); margin: 0;">Módulo: Imunologia Veterinária</p>
-              </div>
-              <span class="badge badge-destaque">Revisão</span>
-            </div>
-            <div class="mockup-corpo">
-              <div class="mockup-item">
-                <span class="mockup-check">✓</span>
-                <span>Diferenças entre Imunidade Inata e Adaptativa</span>
-              </div>
-              <div class="mockup-item">
-                <span class="mockup-check">✓</span>
-                <span>Ativação de Linfócitos T e Linfócitos B</span>
-              </div>
-              <div class="mockup-item">
-                <span class="mockup-check">✓</span>
-                <span>Exemplos práticos de resposta vacinal</span>
-              </div>
-              <div class="mockup-item">
-                <span class="mockup-check">✓</span>
-                <span>Exercícios de fixação resolvidos</span>
-              </div>
-            </div>
-            <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--cor-borda);">
-              <a href="conteudos.html" class="btn btn-destaque btn-bloco btn-sm">Acessar Material Completo</a>
-            </div>
-          </div>
+  <main>
+    <section class="hero">
+      <div class="conteiner">
+        <span class="subtitulo">Projeto Acadêmico — Medicina Veterinária</span>
+        <h1>Resumos e guias de estudo de Medicina Veterinária.</h1>
+        <p class="lead">
+          Portal para organizar anotações, casos clínicos e questões de revisão das principais matérias da graduação.
+        </p>
+        <div class="hero-botoes">
+          <a href="conteudos.html" class="btn btn-primario">Ver Resumos</a>
+          <a href="pratica.html" class="btn btn-secundario">Praticar Questões</a>
         </div>
       </div>
     </section>
 
-    <!-- Como o Portal Ajuda nos Estudos (Flexbox) -->
-    <section class="secao-espacada" aria-labelledby="titulo-pilares">
+    <section class="secao">
       <div class="conteiner">
         <div class="texto-centralizado">
-          <span class="destaque-subtitulo">Organização</span>
-          <h2 id="titulo-pilares">Como o material está dividido</h2>
-          <p class="subtitulo-secao">
-            Todo o conteúdo foi estruturado para facilitar a consulta rápida durante os períodos de provas e trabalhos.
-          </p>
+          <span class="subtitulo">Organização</span>
+          <h2>Como o material está dividido</h2>
         </div>
-
-        <div class="grade-pilares">
-          <article class="card-pilar">
-            <div class="icone-pilar" aria-hidden="true">📖</div>
+        <div class="grade-2">
+          <article class="card">
             <h3>Resumos Diretos</h3>
-            <p>Conceitos principais das disciplinas explicados de forma clara, com quadros comparativos e diagramas.</p>
+            <p>Conceitos principais das disciplinas com quadros comparativos para consulta rápida.</p>
           </article>
-
-          <article class="card-pilar">
-            <div class="icone-pilar" aria-hidden="true">🔬</div>
+          <article class="card">
             <h3>Casos Clínicos Fictícios</h3>
-            <p>Pequenos estudos de caso com sinais clínicos para relacionar a teoria básica com o dia a dia veterinário.</p>
+            <p>Estudos de caso didáticos para relacionar a teoria básica com a prática veterinária.</p>
           </article>
-
-          <article class="card-pilar">
-            <div class="icone-pilar" aria-hidden="true">✍️</div>
+          <article class="card">
             <h3>Banco de Questões</h3>
-            <p>Questões de múltipla escolha e discursivas retiradas de avaliações anteriores para testar o conhecimento.</p>
+            <p>Questões de múltipla escolha comentadas para revisão antes das provas.</p>
           </article>
-
-          <article class="card-pilar">
-            <div class="icone-pilar" aria-hidden="true">📱</div>
+          <article class="card">
             <h3>Acesso Responsivo</h3>
-            <p>Layout adaptado para visualização em computadores, tablets ou diretamente no celular durante os intervalos.</p>
+            <p>Layout adaptado para leitura em computadores, tablets e celulares.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Matérias Disponíveis na Biblioteca -->
-    <section class="secao-espacada secao-alt" aria-labelledby="titulo-materias">
+    <section class="secao secao-alt">
       <div class="conteiner">
         <div class="texto-centralizado">
-          <span class="destaque-subtitulo">Disciplinas</span>
-          <h2 id="titulo-materias">Matérias com Resumos Cadastrados</h2>
-          <p class="subtitulo-secao">Selecione uma disciplina para acessar as anotações e esquemas visuais.</p>
+          <span class="subtitulo">Disciplinas</span>
+          <h2>Matérias com Resumos Cadastrados</h2>
         </div>
-
-        <div class="grade-materias">
-          <!-- Card 1 -->
-          <article class="card-apostila">
-            <div class="tag-materia">Ciclo Básico</div>
+        <div class="grade-2">
+          <article class="card">
+            <span class="tag">Ciclo Básico</span>
             <h3>Imunologia Veterinária</h3>
-            <p>Conceitos de antígenos, anticorpos, resposta humoral, resposta celular e hipersensibilidades.</p>
-            <div class="meta-materia">
-              <span>Capítulos: 6</span>
-              <span>Exercícios: 15</span>
+            <p>Antígenos, anticorpos, resposta imune inata e adaptativa.</p>
+            <div class="card-rodape">
+              <span>6 capítulos</span>
+              <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Resumo</a>
             </div>
-            <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Apostila</a>
           </article>
-
-          <!-- Card 2 -->
-          <article class="card-apostila">
-            <div class="tag-materia">Clínica Médica</div>
+          <article class="card">
+            <span class="tag">Clínica Médica</span>
             <h3>Farmacologia Básica</h3>
-            <p>Farmacocinética, vias de administração, cálculo de doses e principais classes de antibióticos.</p>
-            <div class="meta-materia">
-              <span>Capítulos: 5</span>
-              <span>Exercícios: 12</span>
+            <p>Farmacocinética, vias de administração e cálculo de doses.</p>
+            <div class="card-rodape">
+              <span>5 capítulos</span>
+              <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Resumo</a>
             </div>
-            <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Apostila</a>
           </article>
-
-          <!-- Card 3 -->
-          <article class="card-apostila">
-            <div class="tag-materia">Fisiologia</div>
+          <article class="card">
+            <span class="tag">Fisiologia</span>
             <h3>Sistema Nervoso</h3>
-            <p>Sinapses, potenciais de ação, neurotransmissores e divisão funcional do sistema nervoso central e periférico.</p>
-            <div class="meta-materia">
-              <span>Capítulos: 4</span>
-              <span>Exercícios: 10</span>
+            <p>Sinapses, potenciais de ação e neurotransmissores.</p>
+            <div class="card-rodape">
+              <span>4 capítulos</span>
+              <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Resumo</a>
             </div>
-            <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Apostila</a>
           </article>
-
-          <!-- Card 4 -->
-          <article class="card-apostila">
-            <div class="tag-materia">Patologia</div>
+          <article class="card">
+            <span class="tag">Patologia</span>
             <h3>Patologia Geral</h3>
-            <p>Lesão e morte celular (necrose e apoptose), distúrbios circulatórios, edema e processo inflamatório.</p>
-            <div class="meta-materia">
-              <span>Capítulos: 5</span>
-              <span>Exercícios: 14</span>
+            <p>Necrose, apoptose, edema e processo inflamatório.</p>
+            <div class="card-rodape">
+              <span>5 capítulos</span>
+              <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Resumo</a>
             </div>
-            <a href="conteudos.html" class="btn btn-sm btn-secundario">Ver Apostila</a>
           </article>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Rodapé Semântico -->
-  <footer class="rodape-principal">
+  <footer class="rodape">
     <div class="conteiner">
-      <div class="rodape-grade">
-        <div class="rodape-coluna">
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-            <div class="marca-icone" style="width: 28px; height: 28px; font-size: 0.9rem;">SV</div>
-            <span style="font-weight: 800; font-size: 1.1rem; color: #fff;">StudyVet</span>
-          </div>
-          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.5;">
-            Portal acadêmico de apoio aos estudos de disciplinas da graduação em Medicina Veterinária.
-          </p>
-        </div>
-
-        <div class="rodape-coluna">
-          <h4>Navegação do Site</h4>
-          <ul class="rodape-lista">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="conteudos.html">Resumos das Matérias</a></li>
-            <li><a href="pratica.html">Exercícios & Casos</a></li>
-            <li><a href="contato.html">Dúvidas & Contato</a></li>
-          </ul>
-        </div>
-
-        <div class="rodape-coluna">
-          <h4>Disciplinas Cadastradas</h4>
-          <ul class="rodape-lista">
-            <li><a href="conteudos.html">Imunologia Veterinária</a></li>
-            <li><a href="conteudos.html">Farmacologia Básica</a></li>
-            <li><a href="conteudos.html">Patologia Geral</a></li>
-            <li><a href="conteudos.html">Sistema Nervoso</a></li>
-          </ul>
-        </div>
-
-        <div class="rodape-coluna">
-          <h4>Dados Acadêmicos</h4>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
-            <strong>Disciplina:</strong> Desenvolvimento Web I
-          </p>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
-            <strong>Instituição:</strong> IFC — Campus Araquari
-          </p>
-          <p style="font-size: 0.85rem; color: #94a3b8;">
-            <strong>Autor:</strong> Jairuzalôn M. Vieira
-          </p>
-        </div>
-      </div>
-
-      <div class="rodape-aviso">
-        <p>
-          <strong>Aviso:</strong> Projeto de apoio acadêmico desenvolvido para fins didáticos na disciplina de Desenvolvimento Web I.
-        </p>
-        <p style="margin-top: 0.5rem; color: #64748b;">
-          © 2026 StudyVet — Instituto Federal Catarinense.
-        </p>
-      </div>
+      <p><strong>StudyVet</strong> — Desenvolvimento Web I (IFC Campus Araquari) | Autor: Jairuzalôn M. Vieira</p>
+      <p>© 2026 StudyVet — Projeto didático sem fins comerciais.</p>
     </div>
   </footer>
 
+  <script src="assets/js/script.js" defer></script>
 </body>
 </html>
