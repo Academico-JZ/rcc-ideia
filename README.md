@@ -38,7 +38,13 @@ rcc-ideia/
 ├── README.md
 └── assets/
     ├── css/
-    │   └── global.css
+    │   ├── global.css      (entrypoint Atomic Design)
+    │   ├── tokens.css      (variáveis de cores, espaçamento e tema escuro)
+    │   ├── base.css        (reset, tipografia e container único)
+    │   ├── atoms.css       (botões, tags, badges e campos)
+    │   ├── molecules.css   (filtros, blocos de notas, opções e formulário)
+    │   ├── organisms.css   (cabeçalho, hero, cards, leitor e rodapé)
+    │   └── templates.css   (CSS Grid simétrico e responsividade)
     ├── images/
     │   └── ...
     └── js/
