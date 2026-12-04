@@ -1,53 +1,66 @@
-# StudyVet — Portal de Apoio aos Estudos em Medicina Veterinária
+# StudyVet — Portal de Estudos em Medicina Veterinária
 
 Trabalho prático desenvolvido na disciplina de **Desenvolvimento Web I (RCC0218)**  
 **Curso:** Tecnologia em Redes de Computadores — IFC Campus Araquari  
 **Estudante:** Jairuzalôn Maguidiel Vieira  
 
----
+- **Repositório:** https://github.com/Academico-JZ/rcc-ideia
+- **Portal publicado (GitHub Pages):** https://academico-jz.github.io/rcc-ideia/
 
-## 1. Sobre o Projeto
+## Páginas e Arquivos
 
-O **StudyVet** é um portal educativo estático criado com HTML5 semântico e CSS3 (Flexbox). O objetivo principal é disponibilizar resumos organizados, materiais de estudo e questões de revisão das disciplinas da graduação em Medicina Veterinária (como Imunologia, Fisiologia e Patologia), auxiliando os estudantes a encontrar o conteúdo de forma rápida e visual.
+```text
+rcc-ideia/
+├── index.html          (Início e resumo das disciplinas)
+├── conteudos.html      (Resumos com filtro de pesquisa, glossário e tabela)
+├── pratica.html        (Casos clínicos, questões comentadas e flashcards)
+├── contato.html        (Sobre o projeto, formulário com validação e FAQ)
+├── README.md
+└── assets/
+    ├── css/
+    │   └── global.css
+    ├── images/
+    └── js/
+        ├── script.js
+        ├── filtro.js
+        └── validacao.js
+```
 
----
+## Funcionalidades com JavaScript
 
-## 2. Estrutura do Site (Mapa de Páginas)
+### 1. Alternância de Tema Claro e Escuro (`assets/js/script.js`)
+- **Objetivo:** Permitir alternar entre modo claro e modo escuro, mantendo a escolha salva no navegador.
+- **Páginas:** Todas (`index.html`, `conteudos.html`, `pratica.html` e `contato.html`).
+- **Evento:** `click` no botão `#btn-tema`.
+- **Elementos manipulados:** `#btn-tema`, `document.body` (classe `tema-escuro` com `classList.toggle`) e `localStorage` (`studyvet-tema`).
 
-O portal é composto por 4 páginas interligadas através do menu de navegação:
+### 2. Filtro de Pesquisa de Módulos (`assets/js/filtro.js`)
+- **Objetivo:** Filtrar os resumos conforme o termo digitado, ignorando maiúsculas/minúsculas, e avisar quando nenhum módulo for encontrado.
+- **Página:** `conteudos.html`.
+- **Eventos:** `input` no campo `#busca-conteudo` e `click` em `#btn-resetar-busca`.
+- **Elementos manipulados:** `#busca-conteudo`, `#lista-modulos .card` (`hidden`), `#contador-resultados`, `#mensagem-sem-resultados` e `#btn-resetar-busca`.
 
-- **Início (`index.html`):** Apresentação do portal, visão geral dos temas e destaques rápidos de matérias.
-- **Biblioteca de Conteúdos (`conteudos.html`):** Resumos por tópicos com cards organizados via Flexbox.
-- **Casos e Exercícios (`pratica.html`):** Questões de fixação e estudo de casos clínicos introdutórios.
-- **Contato e Dúvidas (`contato.html`):** Formulário de envio de dúvidas e sugestões com validação nativa de campos do HTML5.
+### 3. Validação do Formulário de Contato (`assets/js/validacao.js`)
+- **Objetivo:** Validar nome (mínimo 3 caracteres), e-mail válido e mensagem (mínimo 10 caracteres) antes do envio, exibindo erros próximos aos campos e confirmação na própria página.
+- **Página:** `contato.html`.
+- **Eventos:** `submit` no `#form-studyvet` (com `preventDefault()`) e `input` para limpar o erro ao corrigir o campo.
+- **Elementos manipulados:** `#form-studyvet`, `#campo-nome`, `#campo-email`, `#campo-mensagem` (classe `campo-invalido`), `#erro-nome`, `#erro-email`, `#erro-mensagem` e `#feedback-formulario`.
 
----
+### Como Testar
+1. **Tema:** Clique em **Modo Escuro** no topo e navegue entre as páginas para confirmar que o tema continua ativo.
+2. **Filtro (`conteudos.html`):** Digite `IMUNO` para ver 1 módulo, depois `teste123` para ver a mensagem de nenhum resultado e clique em **Mostrar todos os módulos**.
+3. **Formulário (`contato.html`):** Envie vazio para ver os erros em cada campo obrigatório; depois preencha nome, e-mail válido e mensagem para ver a confirmação verde na página.
 
-## 3. Tecnologias Utilizadas na Versão 1
+### Dificuldades Encontradas e Soluções
+- **Contraste no modo escuro:** Botões primários perderam contraste ao clarear a cor principal no tema escuro; foi criada uma variável `--btn-fundo` específica para manter leitura.
+- **Maiúsculas e minúsculas na busca:** A comparação foi padronizada com `toLowerCase()` no termo digitado e no texto dos cards.
+- **Validação padrão do navegador:** Foi usado `novalidate` no `<form>` para exibir todas as mensagens personalizadas na própria página.
 
-- **HTML5 Semântico:** Uso correto de tags estruturais (`header`, `nav`, `main`, `section`, `article`, `figure`, `footer`).
-- **CSS3 Moderno:** Layout construído com Flexbox, espaçamentos padronizados com `gap`, tipografia com Google Fonts e estilização responsiva para desktop, tablet e celular.
-- **Acessibilidade básica:** Atributos `alt` em imagens e labels vinculados a inputs no formulário.
+## Como Executar Localmente
 
----
-
-## 4. Funcionalidades Planejadas para a Versão 2 (JavaScript)
-
-Conforme os critérios da disciplina, as seguintes funcionalidades interativas estão planejadas para implementação futura em JavaScript:
-
-| Funcionalidade | Página | Elementos Envolvidos | Ação do Usuário | Comportamento Esperado |
-| :--- | :--- | :--- | :--- | :--- |
-| **Filtro de Disciplinas** | `conteudos.html` | Botões de filtro e cards | Clicar no botão da matéria (ex: Imunologia) | Exibir apenas os cards da matéria escolhida, ocultando as demais. |
-| **Validação Interativa do Formulário** | `contato.html` | Formulário e mensagens de erro | Clicar em enviar | Checar se os campos obrigatórios estão preenchidos antes do envio e exibir alerta amigável. |
-| **Alternador de Tema (Modo Escuro)** | Todas as páginas | Botão no cabeçalho e classe no `body` | Clicar no botão de alternar tema | Alternar as cores de fundo e texto entre modo claro e modo escuro. |
-
----
-
-## 5. Como Executar Localmente
-
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/Academico-JZ/rcc-ideia.git
-   ```
-2. Abra a pasta do projeto no VS Code.
-3. Abra o arquivo `index.html` com a extensão **Live Server** ou diretamente no seu navegador.
+```bash
+git clone https://github.com/Academico-JZ/rcc-ideia.git
+cd rcc-ideia
+python -m http.server 8080
+```
+Acesse `http://localhost:8080`.
