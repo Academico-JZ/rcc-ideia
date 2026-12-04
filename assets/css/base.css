@@ -1,0 +1,143 @@
+/* ==========================================================================
+   StudyVet // Design System — 2. BASE
+   Reset, tipografia global, acessibilidade e container canônico único
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--cor-destaque);
+  text-decoration: none;
+  transition: color var(--transicao-rapida);
+}
+
+a:hover {
+  color: var(--cor-destaque-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cor-borda-foco);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tipografia */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--cor-primaria);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: var(--esp-2);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  margin-bottom: var(--esp-3);
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin-bottom: var(--esp-4);
+}
+
+p.lead {
+  font-size: 1.1rem;
+  color: var(--cor-texto-mutado);
+  max-width: 720px;
+}
+
+.texto-centralizado {
+  text-align: center;
+}
+
+.texto-centralizado p.lead,
+.texto-centralizado .subtitulo-secao {
+  margin-inline: auto;
+}
+
+.subtitulo-secao {
+  font-size: 1rem;
+  color: var(--cor-texto-mutado);
+  max-width: 680px;
+}
+
+.destaque-subtitulo {
+  color: var(--cor-destaque);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  margin-bottom: var(--esp-2);
+}
+
+/* Container Canônico (Invariante de largura máxima compartilhada) */
+.conteiner {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding-inline: var(--padding-conteiner);
+}

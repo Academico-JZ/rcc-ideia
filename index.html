@@ -29,8 +29,8 @@
       </nav>
 
       <div class="cabecalho-acoes">
-        <button type="button" class="btn-tema" id="btn-tema" title="Alternar tema visual (Planejado para Versão 2)">
-          <span>Modo Escuro (V2)</span>
+        <button type="button" class="btn-tema" id="btn-tema" title="Alternar entre tema claro e escuro" aria-pressed="false">
+          <span>Modo Escuro</span>
         </button>
       </div>
     </div>
@@ -63,7 +63,7 @@
             <div class="mockup-cabecalho">
               <div>
                 <strong>Apostila em Destaque</strong>
-                <p style="font-size: 0.8rem; color: var(--cor-texto-mutado); margin: 0;">Módulo: Imunologia Veterinária</p>
+                <p class="mockup-subtitulo">Módulo: Imunologia Veterinária</p>
               </div>
               <span class="badge badge-destaque">Revisão</span>
             </div>
@@ -85,7 +85,7 @@
                 <span>Exercícios de fixação resolvidos</span>
               </div>
             </div>
-            <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--cor-borda);">
+            <div class="mockup-rodape">
               <a href="conteudos.html" class="btn btn-destaque btn-bloco btn-sm">Acessar Material Completo</a>
             </div>
           </div>
@@ -200,11 +200,11 @@
     <div class="conteiner">
       <div class="rodape-grade">
         <div class="rodape-coluna">
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-            <div class="marca-icone" style="width: 28px; height: 28px; font-size: 0.9rem;">SV</div>
-            <span style="font-weight: 800; font-size: 1.1rem; color: #fff;">StudyVet</span>
+          <div class="rodape-marca">
+            <div class="marca-icone marca-icone-sm" aria-hidden="true">SV</div>
+            <span class="rodape-marca-nome">StudyVet</span>
           </div>
-          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.5;">
+          <p class="rodape-descricao">
             Portal acadêmico de apoio aos estudos de disciplinas da graduação em Medicina Veterinária.
           </p>
         </div>
@@ -231,13 +231,16 @@
 
         <div class="rodape-coluna">
           <h4>Dados Acadêmicos</h4>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
+          <p class="rodape-info-item">
             <strong>Disciplina:</strong> Desenvolvimento Web I
           </p>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
+          <p class="rodape-info-item">
             <strong>Instituição:</strong> IFC — Campus Araquari
           </p>
-          <p style="font-size: 0.85rem; color: #94a3b8;">
+          <p class="rodape-info-item">
+            <strong>Entrega:</strong> Versão 2 (HTML5, CSS3 e JavaScript)
+          </p>
+          <p class="rodape-info-item">
             <strong>Autor:</strong> Jairuzalôn M. Vieira
           </p>
         </div>
@@ -247,12 +250,17 @@
         <p>
           <strong>Aviso:</strong> Projeto de apoio acadêmico desenvolvido para fins didáticos na disciplina de Desenvolvimento Web I.
         </p>
-        <p style="margin-top: 0.5rem; color: #64748b;">
+        <p class="rodape-copyright">
           © 2026 StudyVet — Instituto Federal Catarinense.
         </p>
       </div>
     </div>
   </footer>
 
+  <button type="button" id="btn-topo" class="btn btn-primario btn-sm btn-topo" aria-label="Voltar ao topo da página" hidden>
+    ↑ Topo
+  </button>
+
+  <script src="assets/js/script.js" defer></script>
 </body>
 </html>

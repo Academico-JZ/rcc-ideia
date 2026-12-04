@@ -23,14 +23,14 @@
 
       <nav class="navegacao-menu" aria-label="Navegação Principal">
         <a href="index.html" class="navegacao-link">Início</a>
-        <a href="conteudos.html" class="navegacao-link">Biblioteca & Amostras</a>
-        <a href="pratica.html" class="navegacao-link ativo">Casos Clínicos & Questões</a>
-        <a href="contato.html" class="navegacao-link">Diagnóstico & Sobre</a>
+        <a href="conteudos.html" class="navegacao-link">Resumos das Matérias</a>
+        <a href="pratica.html" class="navegacao-link ativo">Exercícios & Casos</a>
+        <a href="contato.html" class="navegacao-link">Dúvidas & Contato</a>
       </nav>
 
       <div class="cabecalho-acoes">
-        <button type="button" class="btn-tema" id="btn-tema" title="Alternar tema visual (Planejado para Versão 2)">
-          <span>Modo Escuro (V2)</span>
+        <button type="button" class="btn-tema" id="btn-tema" title="Alternar entre tema claro e escuro" aria-pressed="false">
+          <span>Modo Escuro</span>
         </button>
       </div>
     </div>
@@ -39,29 +39,29 @@
   <main class="conteudo-principal">
 
     <!-- Seção de Abertura da Prática -->
-    <section class="secao-espacada" style="padding-bottom: 2rem;">
+    <section class="secao-espacada-compacta">
       <div class="conteiner">
         <div class="texto-centralizado">
           <span class="destaque-subtitulo">Estudo Ativo & Raciocínio Clínico</span>
           <h1>Casos Clínicos Introdutórios & Banco de Questões</h1>
-          <p class="lead" style="margin-inline: auto;">
+          <p class="lead">
             Conecte a teoria fundamental das disciplinas básicas ao cotidiano médico-veterinário através de cenários didáticos e exercícios comentados.
           </p>
         </div>
 
         <!-- Alerta de Escopo Educacional Obrigatório -->
-        <div class="alerta-educacional" style="margin-top: 2rem;">
+        <div class="alerta-educacional">
           <strong>⚠️ Aviso de Finalidade Didática:</strong> Todos os casos clínicos, parâmetros fisiológicos e condutas terapêuticas apresentados nesta página são fictícios e elaborados com finalidade exclusivamente acadêmica. Não devem ser aplicados como prescrição ou procedimento médico real em animais vivos.
         </div>
       </div>
     </section>
 
     <!-- Casos Clínicos Introdutórios -->
-    <section class="secao-espacada" style="padding-top: 0;">
+    <section class="secao-sem-topo">
       <div class="conteiner">
-        <div style="margin-bottom: 2rem;">
+        <div class="cabecalho-secao">
           <h2>1. Casos Clínicos Simulados</h2>
-          <p style="color: var(--cor-texto-mutado);">Analise o histórico do paciente, examine as pistas clínicas e reflita sobre o mecanismo fisiopatológico antes de ler o feedback educacional.</p>
+          <p>Analise o histórico do paciente, examine as pistas clínicas e reflita sobre o mecanismo fisiopatológico antes de ler o feedback educacional.</p>
         </div>
 
         <!-- Caso 01: Imunologia e Neonatologia Canina -->
@@ -77,7 +77,7 @@
           </p>
 
           <div class="pistas-clinicas">
-            <h4 style="margin-bottom: 0.5rem; color: var(--cor-primaria);">Pistas Clínicas e Laboratoriais:</h4>
+            <h4>Pistas Clínicas e Laboratoriais:</h4>
             <ul>
               <li><strong>Ausência de colostro materno:</strong> Não houve ingestão de colostro nas primeiras 12 a 24 horas de vida (fechamento dos enterócitos intestinais para macromoléculas).</li>
               <li><strong>Sorologia de Imunoglobulinas:</strong> Nível de IgG sérica materna inferior a 200 mg/dL (valor esperado em filhote imunocompetente: &gt; 1.000 mg/dL).</li>
@@ -85,19 +85,25 @@
             </ul>
           </div>
 
-          <div style="margin-block: 1rem;">
+          <div class="perguntas-caso">
             <h4>Perguntas Orientadas de Estudo:</h4>
-            <ol style="padding-left: 1.25rem; font-size: 0.92rem; color: var(--cor-texto-mutado); line-height: 1.6;">
+            <ol>
               <li>Por que a ingestão de colostro canino é ineficaz após 24 horas do nascimento?</li>
               <li>Qual a principal imunoglobulina presente no colostro e qual sua função sistêmica?</li>
               <li>Por que este filhote está em maior risco de infecção por Parvovírus Canino (CPV-2)?</li>
             </ol>
           </div>
 
-          <div class="feedback-educacional">
+          <div class="acoes-caso">
+            <button type="button" class="btn btn-sm btn-secundario btn-toggle-feedback" aria-expanded="false">
+              Mostrar feedback educacional
+            </button>
+          </div>
+
+          <div class="feedback-educacional" hidden>
             <strong>💡 Feedback Educacional e Raciocínio Patológico:</strong>
-            <p style="margin-top: 0.5rem; margin-bottom: 0;">
-              Nos carnívoros, a placenta endoteliocorial permite a passagem de apenas cerca de 5% a 10% dos anticorpos maternos durante a gestação. Portanto, 90% da imunidade inicial do cão depende do colostro. Após 24 horas do parto, ocorre o fechamento da barreira intestinal (*gut closure*), impedindo a absorção intacta de imunoglobulinas (principalmente IgG e IgA) pela via entérica. O animal sem colostro entra prematuramente na "janela de suscetibilidade", ficando vulnerável a patógenos entéricos e respiratórios antes de desenvolver imunidade adaptativa própria.
+            <p>
+              Nos carnívoros, a placenta endoteliocorial permite a passagem de apenas cerca de 5% a 10% dos anticorpos maternos durante a gestação. Portanto, 90% da imunidade inicial do cão depende do colostro. Após 24 horas do parto, ocorre o fechamento da barreira intestinal (<em>gut closure</em>), impedindo a absorção intacta de imunoglobulinas (principalmente IgG e IgA) pela via entérica. O animal sem colostro entra prematuramente na "janela de suscetibilidade", ficando vulnerável a patógenos entéricos e respiratórios antes de desenvolver imunidade adaptativa própria.
             </p>
           </div>
         </article>
@@ -115,7 +121,7 @@
           </p>
 
           <div class="pistas-clinicas">
-            <h4 style="margin-bottom: 0.5rem; color: var(--cor-primaria);">Pistas Clínicas e Farmacológicas:</h4>
+            <h4>Pistas Clínicas e Farmacológicas:</h4>
             <ul>
               <li><strong>Sinais Cardinais Evidentes:</strong> Rubor e calor (vasodilatação arteriolar por histamina e bradicinina), edema (aumento da permeabilidade vascular) e dor (sensibilização nociceptiva por prostaglandinas PGE2).</li>
               <li><strong>Particularidade de Espécie:</strong> Felinos possuem deficiência na enzima hepática <em>glicuroniltransferase</em>, tornando drogas como paracetamol extremamente tóxicas (meta-hemoglobinemia fatal).</li>
@@ -123,9 +129,15 @@
             </ul>
           </div>
 
-          <div class="feedback-educacional">
+          <div class="acoes-caso">
+            <button type="button" class="btn btn-sm btn-secundario btn-toggle-feedback" aria-expanded="false">
+              Mostrar feedback educacional
+            </button>
+          </div>
+
+          <div class="feedback-educacional" hidden>
             <strong>💡 Feedback Educacional e Raciocínio Terapêutico:</strong>
-            <p style="margin-top: 0.5rem; margin-bottom: 0;">
+            <p>
               A inibição da enzima ciclooxigenase-2 (COX-2) reduz a produção de prostanoides mediadores da dor e edema. Em gatos, o uso de AINEs deve ser preferencialmente seletivo (como o meloxicam em dose curta ajustada ou robenacoxibe), sendo terminantemente vedado o uso de medicamentos humanos como dipirona em excesso ou paracetamol em qualquer quantidade. A hidratação e função renal prévia devem ser sempre checadas para evitar necrose papilar renal.
             </p>
           </div>
@@ -139,15 +151,19 @@
         <div class="texto-centralizado">
           <span class="destaque-subtitulo">Revisão para Provas</span>
           <h2 id="titulo-questoes">Banco de Questões Comentadas</h2>
-          <p class="lead" style="margin-inline: auto;">
+          <p class="lead">
             Exercícios no modelo de provas acadêmicas de graduação, residências médico-veterinárias e concursos públicos.
           </p>
         </div>
 
-        <div style="max-width: 800px; margin-inline: auto; margin-top: 2rem;">
+        <div id="placar-questoes" class="placar-questoes" aria-live="polite">
+          Progresso: 0 de 2 questões respondidas (0 acertos)
+        </div>
+
+        <div class="coluna-estreita">
 
           <!-- Questão 01 -->
-          <article class="card-questao">
+          <article class="card-questao" data-correta="b" data-questao="1">
             <div class="card-topo">
               <span class="card-tag">#QUESTÃO 01 // IMUNOLOGIA</span>
               <span class="card-nivel">Dificuldade: Média</span>
@@ -156,30 +172,35 @@
 
             <ul class="opcoes-questao">
               <li class="opcao-item">
-                <input type="radio" id="q1-a" name="questao-1">
+                <input type="radio" id="q1-a" name="questao-1" value="a">
                 <label for="q1-a">A) Imunoglobulina E (IgE), especializada na degranulação de mastócitos.</label>
               </li>
               <li class="opcao-item">
-                <input type="radio" id="q1-b" name="questao-1">
+                <input type="radio" id="q1-b" name="questao-1" value="b">
                 <label for="q1-b">B) Imunoglobulina G (IgG), com alta meia-vida plasmática e capacidade de opsonização.</label>
               </li>
               <li class="opcao-item">
-                <input type="radio" id="q1-c" name="questao-1">
+                <input type="radio" id="q1-c" name="questao-1" value="c">
                 <label for="q1-c">C) Imunoglobulina M (IgM), restrita à resposta imune primária intravascular inicial.</label>
               </li>
               <li class="opcao-item">
-                <input type="radio" id="q1-d" name="questao-1">
+                <input type="radio" id="q1-d" name="questao-1" value="d">
                 <label for="q1-d">D) Imunoglobulina D (IgD), atuante apenas como receptor de membrana no timo.</label>
               </li>
             </ul>
 
-            <div class="feedback-educacional" style="margin-top: 1rem;">
+            <div class="acoes-questao">
+              <button type="button" class="btn btn-sm btn-primario btn-verificar-questao">Verificar resposta</button>
+              <span class="mensagem-erro erro-questao" role="alert"></span>
+            </div>
+
+            <div class="feedback-educacional" hidden>
               <strong>Gabarito Comentado (Alternativa B):</strong> A IgG é a imunoglobulina mais abundante no colostro de quase todas as espécies de mamíferos domésticos. Por sua alta concentração e capacidade de fixar complemento e opsonizar bactérias, sua absorção nas primeiras 24 horas garante a sobrevida do recém-nascido até que sua própria síntese comece.
             </div>
           </article>
 
           <!-- Questão 02 -->
-          <article class="card-questao">
+          <article class="card-questao" data-correta="a" data-questao="2">
             <div class="card-topo">
               <span class="card-tag">#QUESTÃO 02 // FARMACOLOGIA</span>
               <span class="card-nivel">Dificuldade: Avançada</span>
@@ -188,24 +209,29 @@
 
             <ul class="opcoes-questao">
               <li class="opcao-item">
-                <input type="radio" id="q2-a" name="questao-2">
+                <input type="radio" id="q2-a" name="questao-2" value="a">
                 <label for="q2-a">A) Efeito de primeira passagem hepática (metabolismo pré-sistêmico).</label>
               </li>
               <li class="opcao-item">
-                <input type="radio" id="q2-b" name="questao-2">
+                <input type="radio" id="q2-b" name="questao-2" value="b">
                 <label for="q2-b">B) Filtração glomerular passiva na cápsula de Bowman.</label>
               </li>
               <li class="opcao-item">
-                <input type="radio" id="q2-c" name="questao-2">
+                <input type="radio" id="q2-c" name="questao-2" value="c">
                 <label for="q2-c">C) Ligação irreversível à albumina na circulação capilar periférica.</label>
               </li>
               <li class="opcao-item">
-                <input type="radio" id="q2-d" name="questao-2">
+                <input type="radio" id="q2-d" name="questao-2" value="d">
                 <label for="q2-d">D) Secreção tubular ativa nos túbulos coletores renais.</label>
               </li>
             </ul>
 
-            <div class="feedback-educacional" style="margin-top: 1rem;">
+            <div class="acoes-questao">
+              <button type="button" class="btn btn-sm btn-primario btn-verificar-questao">Verificar resposta</button>
+              <span class="mensagem-erro erro-questao" role="alert"></span>
+            </div>
+
+            <div class="feedback-educacional" hidden>
               <strong>Gabarito Comentado (Alternativa A):</strong> Fármacos absorvidos pelo trato gastrintestinal chegam ao fígado pela veia porta antes de atingirem a grande circulação. Se o fígado metabolizar fortemente a substância no primeiro contato, a biodisponibilidade oral resultante será baixa, exigindo doses orais maiores ou mudança para vias parenterais (IV, IM ou SC).
             </div>
           </article>
@@ -220,17 +246,18 @@
         <div class="texto-centralizado">
           <span class="destaque-subtitulo">Memória Visual Rápida</span>
           <h2 id="titulo-flashcards">Flashcards de Conceitos Críticos</h2>
-          <p class="lead" style="margin-inline: auto;">
+          <p class="lead">
             Cartões de fixação rápida para revisão espaçada antes de avaliações práticas e provas de anatomia/patologia.
           </p>
         </div>
 
-        <div class="grade-cards" style="margin-top: 2rem;">
+        <div class="grade-flashcards">
           <!-- Card 1 -->
           <div class="card-flashcard">
             <div class="flashcard-topo">#PATOLOGIA GERAL</div>
             <div class="flashcard-pergunta">Diferença macroscópica chave entre Necrose e Apoptose?</div>
-            <div class="flashcard-resposta">
+            <button type="button" class="btn btn-sm btn-destaque btn-flashcard btn-toggle-flashcard" aria-expanded="false">Ver resposta</button>
+            <div class="flashcard-resposta" hidden>
               <strong>Resposta:</strong> A necrose envolve tumefação celular, quebra de membrana e intensa reação inflamatória no tecido adjacente; a apoptose é morte programada sem inflamação e com corpos apoptóticos íntegros.
             </div>
           </div>
@@ -239,7 +266,8 @@
           <div class="card-flashcard">
             <div class="flashcard-topo">#SISTEMA NERVOSO</div>
             <div class="flashcard-pergunta">O que caracteriza o potencial de repouso neuronal?</div>
-            <div class="flashcard-resposta">
+            <button type="button" class="btn btn-sm btn-destaque btn-flashcard btn-toggle-flashcard" aria-expanded="false">Ver resposta</button>
+            <div class="flashcard-resposta" hidden>
               <strong>Resposta:</strong> Interior negativo (-70mV) mantido ativamente pela bomba de sódio-potássio (Na+/K+ ATPase, bombeando 3 Na+ para fora e 2 K+ para dentro com gasto de ATP).
             </div>
           </div>
@@ -248,7 +276,8 @@
           <div class="card-flashcard">
             <div class="flashcard-topo">#BIOQUÍMICA COMPARADA</div>
             <div class="flashcard-pergunta">Por que gatos exigem taurina e arginina estritas na dieta?</div>
-            <div class="flashcard-resposta">
+            <button type="button" class="btn btn-sm btn-destaque btn-flashcard btn-toggle-flashcard" aria-expanded="false">Ver resposta</button>
+            <div class="flashcard-resposta" hidden>
               <strong>Resposta:</strong> Como carnívoros estritos, felinos não sintetizam taurina enzimaticamente em quantidade suficiente a partir de cisteína, e têm ciclo da ureia com alta dependência contínua de arginina.
             </div>
           </div>
@@ -263,11 +292,11 @@
     <div class="conteiner">
       <div class="rodape-grade">
         <div class="rodape-coluna">
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-            <div class="marca-icone" style="width: 28px; height: 28px; font-size: 0.9rem;">SV</div>
-            <span style="font-weight: 800; font-size: 1.1rem; color: #fff;">StudyVet</span>
+          <div class="rodape-marca">
+            <div class="marca-icone marca-icone-sm" aria-hidden="true">SV</div>
+            <span class="rodape-marca-nome">StudyVet</span>
           </div>
-          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.5;">
+          <p class="rodape-descricao">
             Casos clínicos introdutórios, resolução guiada e questões comentadas para estudantes de graduação em Medicina Veterinária.
           </p>
         </div>
@@ -275,10 +304,10 @@
         <div class="rodape-coluna">
           <h4>Navegação</h4>
           <ul class="rodape-lista">
-            <li><a href="index.html">Início (Apresentação)</a></li>
-            <li><a href="conteudos.html">Biblioteca & Amostras Gratuitas</a></li>
-            <li><a href="pratica.html">Casos Clínicos & Questões</a></li>
-            <li><a href="contato.html">Diagnóstico & Sobre o Projeto</a></li>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="conteudos.html">Resumos das Matérias</a></li>
+            <li><a href="pratica.html">Exercícios & Casos</a></li>
+            <li><a href="contato.html">Dúvidas & Contato</a></li>
           </ul>
         </div>
 
@@ -294,11 +323,14 @@
 
         <div class="rodape-coluna">
           <h4>Informações Acadêmicas</h4>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem;">
-            <strong>Disciplina:</strong> Desenvolvimento Web 1 (IFC)
+          <p class="rodape-info-item">
+            <strong>Disciplina:</strong> Desenvolvimento Web I (IFC)
           </p>
-          <p style="font-size: 0.85rem; color: #94a3b8;">
-            <strong>Entrega:</strong> Versão 1 (HTML5 e CSS3)
+          <p class="rodape-info-item">
+            <strong>Entrega:</strong> Versão 2 (HTML5, CSS3 e JavaScript)
+          </p>
+          <p class="rodape-info-item">
+            <strong>Autor:</strong> Jairuzalôn M. Vieira
           </p>
         </div>
       </div>
@@ -307,12 +339,18 @@
         <p>
           <strong>Aviso de Responsabilidade Educacional:</strong> O StudyVet é um projeto didático e acadêmico. Nenhum caso clínico fictício ou cálculo substitui avaliação médico-veterinária presencial realizada com registro no CRMV.
         </p>
-        <p style="margin-top: 0.5rem; color: #64748b;">
+        <p class="rodape-copyright">
           © 2026 StudyVet — Todos os direitos reservados.
         </p>
       </div>
     </div>
   </footer>
 
+  <button type="button" id="btn-topo" class="btn btn-primario btn-sm btn-topo" aria-label="Voltar ao topo da página" hidden>
+    ↑ Topo
+  </button>
+
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/pratica.js" defer></script>
 </body>
 </html>
